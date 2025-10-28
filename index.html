@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0ebe8a96768a369fea4665d5f23f2c15 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 50px; left: 50px; width: 300px; height: 220px;
+     background-color: white; z-index:9999; font-size:14px;
+     border:2px solid grey; padding: 10px; overflow: auto;">
+     <b>Legend</b><br>
+     <i style="background:orange; border-radius:50%; width:10px; height:10px; display:inline-block;"></i> Store Location<br>
+     <i style="background:blue; border-radius:50%; width:10px; height:10px; display:inline-block;"></i> School within 3 miles<br>
+     <i style="background:black; border-radius:50%; width:10px; height:10px; display:inline-block;"></i> Other School<br><br>
+     <b>Coverage Stats</b><br>
+     Total Stores: 7<br>
+     Total Schools: 52<br>
+     Touched Schools (within 3 miles): 15
+</div>
+    
+            <div class="folium-map" id="map_0ebe8a96768a369fea4665d5f23f2c15" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0ebe8a96768a369fea4665d5f23f2c15 = L.map(
+                "map_0ebe8a96768a369fea4665d5f23f2c15",
+                {
+                    center: [35.8, -80.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 9,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_e20238fca11450dabea1a5df901e1bf2 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_e20238fca11450dabea1a5df901e1bf2.addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+            var circle_marker_31c73138921a1cb733ff52d0589a27f9 = L.circleMarker(
+                [35.9266615, -79.9868331],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_49de146973323fa879d01a2197258b53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f622ffb6dde79a28f0030a08d26ff6c7 = $(`<div id="html_f622ffb6dde79a28f0030a08d26ff6c7" style="width: 100.0%; height: 100.0%;">1</div>`)[0];
+                popup_49de146973323fa879d01a2197258b53.setContent(html_f622ffb6dde79a28f0030a08d26ff6c7);
+            
+        
+
+        circle_marker_31c73138921a1cb733ff52d0589a27f9.bindPopup(popup_49de146973323fa879d01a2197258b53)
+        ;
+
+        
+    
+    
+            circle_marker_31c73138921a1cb733ff52d0589a27f9.bindTooltip(
+                `<div>
+                     1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_95d206732468bd278160620b77ddcc15 = L.circleMarker(
+                [35.9841073, -80.0233484],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_9f02659492c1c3d4eabab473f27e2adf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3f433f44c6e75561a4b9c073d3938b0 = $(`<div id="html_d3f433f44c6e75561a4b9c073d3938b0" style="width: 100.0%; height: 100.0%;">2</div>`)[0];
+                popup_9f02659492c1c3d4eabab473f27e2adf.setContent(html_d3f433f44c6e75561a4b9c073d3938b0);
+            
+        
+
+        circle_marker_95d206732468bd278160620b77ddcc15.bindPopup(popup_9f02659492c1c3d4eabab473f27e2adf)
+        ;
+
+        
+    
+    
+            circle_marker_95d206732468bd278160620b77ddcc15.bindTooltip(
+                `<div>
+                     2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4741d963992529a424510dd23a4f4e40 = L.circleMarker(
+                [35.8735216, -80.0756],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_e0022aeade21f2c150fe7f35c9ee2da6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9c62e1f826b5b7f6d279bb6e3fb0a61 = $(`<div id="html_a9c62e1f826b5b7f6d279bb6e3fb0a61" style="width: 100.0%; height: 100.0%;">3</div>`)[0];
+                popup_e0022aeade21f2c150fe7f35c9ee2da6.setContent(html_a9c62e1f826b5b7f6d279bb6e3fb0a61);
+            
+        
+
+        circle_marker_4741d963992529a424510dd23a4f4e40.bindPopup(popup_e0022aeade21f2c150fe7f35c9ee2da6)
+        ;
+
+        
+    
+    
+            circle_marker_4741d963992529a424510dd23a4f4e40.bindTooltip(
+                `<div>
+                     3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22f627407484c3b3ac70ae2e96f8739e = L.circleMarker(
+                [36.1613181, -80.3265113],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_b11f3f994e66e5ffc0e14a1949e05fb5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dcaa238f4b21815da22ecf29589f347e = $(`<div id="html_dcaa238f4b21815da22ecf29589f347e" style="width: 100.0%; height: 100.0%;">4</div>`)[0];
+                popup_b11f3f994e66e5ffc0e14a1949e05fb5.setContent(html_dcaa238f4b21815da22ecf29589f347e);
+            
+        
+
+        circle_marker_22f627407484c3b3ac70ae2e96f8739e.bindPopup(popup_b11f3f994e66e5ffc0e14a1949e05fb5)
+        ;
+
+        
+    
+    
+            circle_marker_22f627407484c3b3ac70ae2e96f8739e.bindTooltip(
+                `<div>
+                     4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84f94a11817bc4d74a283671b2757762 = L.circleMarker(
+                [36.0749719, -80.1900743],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_4ae062b0b9fe88c642e367593b68f0bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_586c089a7e01f392d7ac7897a262cb42 = $(`<div id="html_586c089a7e01f392d7ac7897a262cb42" style="width: 100.0%; height: 100.0%;">5</div>`)[0];
+                popup_4ae062b0b9fe88c642e367593b68f0bc.setContent(html_586c089a7e01f392d7ac7897a262cb42);
+            
+        
+
+        circle_marker_84f94a11817bc4d74a283671b2757762.bindPopup(popup_4ae062b0b9fe88c642e367593b68f0bc)
+        ;
+
+        
+    
+    
+            circle_marker_84f94a11817bc4d74a283671b2757762.bindTooltip(
+                `<div>
+                     5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80c52b06df1c8f8fc21e696d6a64136a = L.circleMarker(
+                [36.1503231, -80.2773715],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_1f39fe5d647f63c11369ce583c841abc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e65e75a2652ed9ca7468a5578124e1db = $(`<div id="html_e65e75a2652ed9ca7468a5578124e1db" style="width: 100.0%; height: 100.0%;">6</div>`)[0];
+                popup_1f39fe5d647f63c11369ce583c841abc.setContent(html_e65e75a2652ed9ca7468a5578124e1db);
+            
+        
+
+        circle_marker_80c52b06df1c8f8fc21e696d6a64136a.bindPopup(popup_1f39fe5d647f63c11369ce583c841abc)
+        ;
+
+        
+    
+    
+            circle_marker_80c52b06df1c8f8fc21e696d6a64136a.bindTooltip(
+                `<div>
+                     6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_33bceccb36f3bf32bd0ca4f439940387 = L.circleMarker(
+                [36.007647, -79.8071516],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_30b57d5a7cf4e2aadd1c6fcf6ffc9f0c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f39bc76fbe18feaa89bdc253bb60887 = $(`<div id="html_1f39bc76fbe18feaa89bdc253bb60887" style="width: 100.0%; height: 100.0%;">7</div>`)[0];
+                popup_30b57d5a7cf4e2aadd1c6fcf6ffc9f0c.setContent(html_1f39bc76fbe18feaa89bdc253bb60887);
+            
+        
+
+        circle_marker_33bceccb36f3bf32bd0ca4f439940387.bindPopup(popup_30b57d5a7cf4e2aadd1c6fcf6ffc9f0c)
+        ;
+
+        
+    
+    
+            circle_marker_33bceccb36f3bf32bd0ca4f439940387.bindTooltip(
+                `<div>
+                     7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1a8b7fdff60aefb406e9655c12c154d8 = L.circleMarker(
+                [35.7397521, -80.2215397],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_7c4d5e69c616fc53cff05f7e9d598410 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_25a636c3f279c6e2b9e2233ce9cd69b2 = $(`<div id="html_25a636c3f279c6e2b9e2233ce9cd69b2" style="width: 100.0%; height: 100.0%;">Central Davidson High</div>`)[0];
+                popup_7c4d5e69c616fc53cff05f7e9d598410.setContent(html_25a636c3f279c6e2b9e2233ce9cd69b2);
+            
+        
+
+        circle_marker_1a8b7fdff60aefb406e9655c12c154d8.bindPopup(popup_7c4d5e69c616fc53cff05f7e9d598410)
+        ;
+
+        
+    
+    
+            circle_marker_1a8b7fdff60aefb406e9655c12c154d8.bindTooltip(
+                `<div>
+                     Central Davidson High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9f1fe48e043fd3a1cdc3311cf3a2123e = L.circleMarker(
+                [35.8170623, -80.189129],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_52124753a92b67c896f183f03a8f2c8e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c52104e5bc1ebf69456b8603f0751e8d = $(`<div id="html_c52104e5bc1ebf69456b8603f0751e8d" style="width: 100.0%; height: 100.0%;">Davidson County High School</div>`)[0];
+                popup_52124753a92b67c896f183f03a8f2c8e.setContent(html_c52104e5bc1ebf69456b8603f0751e8d);
+            
+        
+
+        circle_marker_9f1fe48e043fd3a1cdc3311cf3a2123e.bindPopup(popup_52124753a92b67c896f183f03a8f2c8e)
+        ;
+
+        
+    
+    
+            circle_marker_9f1fe48e043fd3a1cdc3311cf3a2123e.bindTooltip(
+                `<div>
+                     Davidson County High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_116ab88304f483ba6274fb4e842c383d = L.circleMarker(
+                [35.8505158, -80.1020268],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_62f816898a4ddb68b7e7476e6f9d409b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58ccf9093feb94f62396d342a95f58b1 = $(`<div id="html_58ccf9093feb94f62396d342a95f58b1" style="width: 100.0%; height: 100.0%;">East Davidson High</div>`)[0];
+                popup_62f816898a4ddb68b7e7476e6f9d409b.setContent(html_58ccf9093feb94f62396d342a95f58b1);
+            
+        
+
+        circle_marker_116ab88304f483ba6274fb4e842c383d.bindPopup(popup_62f816898a4ddb68b7e7476e6f9d409b)
+        ;
+
+        
+    
+    
+            circle_marker_116ab88304f483ba6274fb4e842c383d.bindTooltip(
+                `<div>
+                     East Davidson High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f82c01812dafa0ea02edb855a56c5b1 = L.circleMarker(
+                [35.9627313, -80.1337864],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_f742adc342701f8b6b85a2129b63da91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7dff0a89e09ec2ae890c19c76b619e22 = $(`<div id="html_7dff0a89e09ec2ae890c19c76b619e22" style="width: 100.0%; height: 100.0%;">Ledford Senior High</div>`)[0];
+                popup_f742adc342701f8b6b85a2129b63da91.setContent(html_7dff0a89e09ec2ae890c19c76b619e22);
+            
+        
+
+        circle_marker_0f82c01812dafa0ea02edb855a56c5b1.bindPopup(popup_f742adc342701f8b6b85a2129b63da91)
+        ;
+
+        
+    
+    
+            circle_marker_0f82c01812dafa0ea02edb855a56c5b1.bindTooltip(
+                `<div>
+                     Ledford Senior High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d27d8a322c2aef80d6eede3b0a615894 = L.circleMarker(
+                [35.9235064, -80.2461964],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_fd7940d3855e46ba4e49e32abaa6712a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_30e61fb8c48a46a78b478cba79758f9a = $(`<div id="html_30e61fb8c48a46a78b478cba79758f9a" style="width: 100.0%; height: 100.0%;">North Davidson High</div>`)[0];
+                popup_fd7940d3855e46ba4e49e32abaa6712a.setContent(html_30e61fb8c48a46a78b478cba79758f9a);
+            
+        
+
+        circle_marker_d27d8a322c2aef80d6eede3b0a615894.bindPopup(popup_fd7940d3855e46ba4e49e32abaa6712a)
+        ;
+
+        
+    
+    
+            circle_marker_d27d8a322c2aef80d6eede3b0a615894.bindTooltip(
+                `<div>
+                     North Davidson High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2076df2a66dae249d8c1ddb4b1fdd001 = L.circleMarker(
+                [35.9435812, -80.1630924],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_d332908d3427caf9e1050aff7cb00e1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b46fb69a065d3fe392326f13fe93cd89 = $(`<div id="html_b46fb69a065d3fe392326f13fe93cd89" style="width: 100.0%; height: 100.0%;">Oak Grove High</div>`)[0];
+                popup_d332908d3427caf9e1050aff7cb00e1e.setContent(html_b46fb69a065d3fe392326f13fe93cd89);
+            
+        
+
+        circle_marker_2076df2a66dae249d8c1ddb4b1fdd001.bindPopup(popup_d332908d3427caf9e1050aff7cb00e1e)
+        ;
+
+        
+    
+    
+            circle_marker_2076df2a66dae249d8c1ddb4b1fdd001.bindTooltip(
+                `<div>
+                     Oak Grove High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ed9fc678cad334a2e78240d39772dbd = L.circleMarker(
+                [35.6735497, -80.1035103],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_3f3493bc8bfda3feea1e9ffbd5d1255f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d8067b5e85453443b46b99102208f4e6 = $(`<div id="html_d8067b5e85453443b46b99102208f4e6" style="width: 100.0%; height: 100.0%;">South Davidson High</div>`)[0];
+                popup_3f3493bc8bfda3feea1e9ffbd5d1255f.setContent(html_d8067b5e85453443b46b99102208f4e6);
+            
+        
+
+        circle_marker_8ed9fc678cad334a2e78240d39772dbd.bindPopup(popup_3f3493bc8bfda3feea1e9ffbd5d1255f)
+        ;
+
+        
+    
+    
+            circle_marker_8ed9fc678cad334a2e78240d39772dbd.bindTooltip(
+                `<div>
+                     South Davidson High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_da8547f8ba1f81dc5434b0650c331ffc = L.circleMarker(
+                [35.804355, -80.366605],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_5267ed6b8d249b6a6557d0b9d697a21d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f23ad67b34e278a0df6fd82c0ec3fc13 = $(`<div id="html_f23ad67b34e278a0df6fd82c0ec3fc13" style="width: 100.0%; height: 100.0%;">West Davidson High</div>`)[0];
+                popup_5267ed6b8d249b6a6557d0b9d697a21d.setContent(html_f23ad67b34e278a0df6fd82c0ec3fc13);
+            
+        
+
+        circle_marker_da8547f8ba1f81dc5434b0650c331ffc.bindPopup(popup_5267ed6b8d249b6a6557d0b9d697a21d)
+        ;
+
+        
+    
+    
+            circle_marker_da8547f8ba1f81dc5434b0650c331ffc.bindTooltip(
+                `<div>
+                     West Davidson High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c6646e7d8a13d5b572ec0e0575256e8 = L.circleMarker(
+                [36.0380682, -79.8494124],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_46b74dd5ca48fc1777173cf92577e975 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8110b51036163e3fcf8a16523d123e4f = $(`<div id="html_8110b51036163e3fcf8a16523d123e4f" style="width: 100.0%; height: 100.0%;">Academy At Smith</div>`)[0];
+                popup_46b74dd5ca48fc1777173cf92577e975.setContent(html_8110b51036163e3fcf8a16523d123e4f);
+            
+        
+
+        circle_marker_7c6646e7d8a13d5b572ec0e0575256e8.bindPopup(popup_46b74dd5ca48fc1777173cf92577e975)
+        ;
+
+        
+    
+    
+            circle_marker_7c6646e7d8a13d5b572ec0e0575256e8.bindTooltip(
+                `<div>
+                     Academy At Smith
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ba1996bd9e4ecc044f805249d8c29ea = L.circleMarker(
+                [36.0356148, -79.8453754],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_2d88e69ffa8042221b5abf517ffd2e6f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74ba8f7559adc08b2f31a2e09cd8cb2c = $(`<div id="html_74ba8f7559adc08b2f31a2e09cd8cb2c" style="width: 100.0%; height: 100.0%;">Ben L. Smith High School</div>`)[0];
+                popup_2d88e69ffa8042221b5abf517ffd2e6f.setContent(html_74ba8f7559adc08b2f31a2e09cd8cb2c);
+            
+        
+
+        circle_marker_6ba1996bd9e4ecc044f805249d8c29ea.bindPopup(popup_2d88e69ffa8042221b5abf517ffd2e6f)
+        ;
+
+        
+    
+    
+            circle_marker_6ba1996bd9e4ecc044f805249d8c29ea.bindTooltip(
+                `<div>
+                     Ben L. Smith High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a37d73cec474c64c23de3451fcab682 = L.circleMarker(
+                [36.081912, -79.9043217],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_6bb798847956c3f05ec3ac545b5edd39 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7659a290f5917f647a4d57853d3ef589 = $(`<div id="html_7659a290f5917f647a4d57853d3ef589" style="width: 100.0%; height: 100.0%;">Doris Henderson Newcomers Sch</div>`)[0];
+                popup_6bb798847956c3f05ec3ac545b5edd39.setContent(html_7659a290f5917f647a4d57853d3ef589);
+            
+        
+
+        circle_marker_3a37d73cec474c64c23de3451fcab682.bindPopup(popup_6bb798847956c3f05ec3ac545b5edd39)
+        ;
+
+        
+    
+    
+            circle_marker_3a37d73cec474c64c23de3451fcab682.bindTooltip(
+                `<div>
+                     Doris Henderson Newcomers Sch
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c71dcb9ff4b24903a281f4005c47a65e = L.circleMarker(
+                [36.0897032, -79.8859606],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_cd642268632cbfc537fc6b9428bd6f33 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e32e9e10b750929c18ff40cfffdf37bd = $(`<div id="html_e32e9e10b750929c18ff40cfffdf37bd" style="width: 100.0%; height: 100.0%;">Early College At Guilford</div>`)[0];
+                popup_cd642268632cbfc537fc6b9428bd6f33.setContent(html_e32e9e10b750929c18ff40cfffdf37bd);
+            
+        
+
+        circle_marker_c71dcb9ff4b24903a281f4005c47a65e.bindPopup(popup_cd642268632cbfc537fc6b9428bd6f33)
+        ;
+
+        
+    
+    
+            circle_marker_c71dcb9ff4b24903a281f4005c47a65e.bindTooltip(
+                `<div>
+                     Early College At Guilford
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f202d80ee716dedab9f5aa93726e633b = L.circleMarker(
+                [36.0885393, -79.7376486],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_f58eab18a3c8a6471a7f6777159e274d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0560c359ea815c06558b868013bb8435 = $(`<div id="html_0560c359ea815c06558b868013bb8435" style="width: 100.0%; height: 100.0%;">Gateway Education Center</div>`)[0];
+                popup_f58eab18a3c8a6471a7f6777159e274d.setContent(html_0560c359ea815c06558b868013bb8435);
+            
+        
+
+        circle_marker_f202d80ee716dedab9f5aa93726e633b.bindPopup(popup_f58eab18a3c8a6471a7f6777159e274d)
+        ;
+
+        
+    
+    
+            circle_marker_f202d80ee716dedab9f5aa93726e633b.bindTooltip(
+                `<div>
+                     Gateway Education Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f10265a01da868d74579b7573615f0a = L.circleMarker(
+                [36.0691436, -79.7992002],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_06dec3c9a086248dcc8140f064ed9db4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63c91f652f4fd1d698ba6e069f12c830 = $(`<div id="html_63c91f652f4fd1d698ba6e069f12c830" style="width: 100.0%; height: 100.0%;">Gc Middle College High</div>`)[0];
+                popup_06dec3c9a086248dcc8140f064ed9db4.setContent(html_63c91f652f4fd1d698ba6e069f12c830);
+            
+        
+
+        circle_marker_5f10265a01da868d74579b7573615f0a.bindPopup(popup_06dec3c9a086248dcc8140f064ed9db4)
+        ;
+
+        
+    
+    
+            circle_marker_5f10265a01da868d74579b7573615f0a.bindTooltip(
+                `<div>
+                     Gc Middle College High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b57eaead32c0495e6d0aaca7943ba69 = L.circleMarker(
+                [36.0826532, -79.8144408],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_845112a5c9168874368afb6696094358 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0fb7653680b0cf9b20b96a89225dbd0e = $(`<div id="html_0fb7653680b0cf9b20b96a89225dbd0e" style="width: 100.0%; height: 100.0%;">Grimsley High</div>`)[0];
+                popup_845112a5c9168874368afb6696094358.setContent(html_0fb7653680b0cf9b20b96a89225dbd0e);
+            
+        
+
+        circle_marker_9b57eaead32c0495e6d0aaca7943ba69.bindPopup(popup_845112a5c9168874368afb6696094358)
+        ;
+
+        
+    
+    
+            circle_marker_9b57eaead32c0495e6d0aaca7943ba69.bindTooltip(
+                `<div>
+                     Grimsley High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba10757c58dd9dbfde113fdcefbdb813 = L.circleMarker(
+                [35.9569038, -80.0211513],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_e2c4046e46dc10c64bb1ce7f05787d87 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66735bd35ec4cc5924644b9982d4887a = $(`<div id="html_66735bd35ec4cc5924644b9982d4887a" style="width: 100.0%; height: 100.0%;">High Point Central High</div>`)[0];
+                popup_e2c4046e46dc10c64bb1ce7f05787d87.setContent(html_66735bd35ec4cc5924644b9982d4887a);
+            
+        
+
+        circle_marker_ba10757c58dd9dbfde113fdcefbdb813.bindPopup(popup_e2c4046e46dc10c64bb1ce7f05787d87)
+        ;
+
+        
+    
+    
+            circle_marker_ba10757c58dd9dbfde113fdcefbdb813.bindTooltip(
+                `<div>
+                     High Point Central High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fcb73f19192b428c670bf3a657aef36a = L.circleMarker(
+                [36.0596414, -79.7661624],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_2f6f39e278e5a51dd9e2ceca496a391b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4257b22bc23e914abcb80bf17fb92550 = $(`<div id="html_4257b22bc23e914abcb80bf17fb92550" style="width: 100.0%; height: 100.0%;">James B Dudley High</div>`)[0];
+                popup_2f6f39e278e5a51dd9e2ceca496a391b.setContent(html_4257b22bc23e914abcb80bf17fb92550);
+            
+        
+
+        circle_marker_fcb73f19192b428c670bf3a657aef36a.bindPopup(popup_2f6f39e278e5a51dd9e2ceca496a391b)
+        ;
+
+        
+    
+    
+            circle_marker_fcb73f19192b428c670bf3a657aef36a.bindTooltip(
+                `<div>
+                     James B Dudley High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d633a4c4e8487e05a036432c276afc01 = L.circleMarker(
+                [35.9823474, -79.9906712],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_129cdc8c6e11a429a175fc6b0093d5af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_850ab70fcb57d24b901746561ae80bb5 = $(`<div id="html_850ab70fcb57d24b901746561ae80bb5" style="width: 100.0%; height: 100.0%;">Kearns Academy</div>`)[0];
+                popup_129cdc8c6e11a429a175fc6b0093d5af.setContent(html_850ab70fcb57d24b901746561ae80bb5);
+            
+        
+
+        circle_marker_d633a4c4e8487e05a036432c276afc01.bindPopup(popup_129cdc8c6e11a429a175fc6b0093d5af)
+        ;
+
+        
+    
+    
+            circle_marker_d633a4c4e8487e05a036432c276afc01.bindTooltip(
+                `<div>
+                     Kearns Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6ae31d91d9d7f18495a18cc271d1186b = L.circleMarker(
+                [36.0734493, -79.7749446],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_7a6ccaebe57ce939c653f65c58ef3797 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef7edb75f69b39cfbc898313807fba52 = $(`<div id="html_ef7edb75f69b39cfbc898313807fba52" style="width: 100.0%; height: 100.0%;">Middle College At Nc A&T</div>`)[0];
+                popup_7a6ccaebe57ce939c653f65c58ef3797.setContent(html_ef7edb75f69b39cfbc898313807fba52);
+            
+        
+
+        circle_marker_6ae31d91d9d7f18495a18cc271d1186b.bindPopup(popup_7a6ccaebe57ce939c653f65c58ef3797)
+        ;
+
+        
+    
+    
+            circle_marker_6ae31d91d9d7f18495a18cc271d1186b.bindTooltip(
+                `<div>
+                     Middle College At Nc A&T
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c771276054254d5987d2c83cc754cd88 = L.circleMarker(
+                [36.0664345, -79.7806183],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_512f5da303aaf103b698096a7ba840fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_283afb3e790e9d54f4f991e450337bfc = $(`<div id="html_283afb3e790e9d54f4f991e450337bfc" style="width: 100.0%; height: 100.0%;">Middle College High At Bennett</div>`)[0];
+                popup_512f5da303aaf103b698096a7ba840fb.setContent(html_283afb3e790e9d54f4f991e450337bfc);
+            
+        
+
+        circle_marker_c771276054254d5987d2c83cc754cd88.bindPopup(popup_512f5da303aaf103b698096a7ba840fb)
+        ;
+
+        
+    
+    
+            circle_marker_c771276054254d5987d2c83cc754cd88.bindTooltip(
+                `<div>
+                     Middle College High At Bennett
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38288dc514abe817cb2a074509ac9825 = L.circleMarker(
+                [36.2092097, -79.8030919],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_fb4a1df5eccd7d6a5b1291349913e48b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04b90b220a02feba3482f616c52438dd = $(`<div id="html_04b90b220a02feba3482f616c52438dd" style="width: 100.0%; height: 100.0%;">Northern Guilford High</div>`)[0];
+                popup_fb4a1df5eccd7d6a5b1291349913e48b.setContent(html_04b90b220a02feba3482f616c52438dd);
+            
+        
+
+        circle_marker_38288dc514abe817cb2a074509ac9825.bindPopup(popup_fb4a1df5eccd7d6a5b1291349913e48b)
+        ;
+
+        
+    
+    
+            circle_marker_38288dc514abe817cb2a074509ac9825.bindTooltip(
+                `<div>
+                     Northern Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eb13dc837d07de19b5cdc054205eea1 = L.circleMarker(
+                [36.1553684, -79.9533688],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_3bc699ea14dd074d3680286218ef2286 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6a252fd29e3d3b93167c7a655bd7f579 = $(`<div id="html_6a252fd29e3d3b93167c7a655bd7f579" style="width: 100.0%; height: 100.0%;">Northwest Guilford High</div>`)[0];
+                popup_3bc699ea14dd074d3680286218ef2286.setContent(html_6a252fd29e3d3b93167c7a655bd7f579);
+            
+        
+
+        circle_marker_3eb13dc837d07de19b5cdc054205eea1.bindPopup(popup_3bc699ea14dd074d3680286218ef2286)
+        ;
+
+        
+    
+    
+            circle_marker_3eb13dc837d07de19b5cdc054205eea1.bindTooltip(
+                `<div>
+                     Northwest Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec92484680140b0b655dd6853a13ecc7 = L.circleMarker(
+                [36.1097407, -79.7855429],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_ae55eabc94fb6dff19d8ad68da0c202f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_015321672ba480d65d1c81371be616b6 = $(`<div id="html_015321672ba480d65d1c81371be616b6" style="width: 100.0%; height: 100.0%;">Page High</div>`)[0];
+                popup_ae55eabc94fb6dff19d8ad68da0c202f.setContent(html_015321672ba480d65d1c81371be616b6);
+            
+        
+
+        circle_marker_ec92484680140b0b655dd6853a13ecc7.bindPopup(popup_ae55eabc94fb6dff19d8ad68da0c202f)
+        ;
+
+        
+    
+    
+            circle_marker_ec92484680140b0b655dd6853a13ecc7.bindTooltip(
+                `<div>
+                     Page High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_363581b8da780a186fa448b5844a4d47 = L.circleMarker(
+                [35.9634633, -79.9968926],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_fae66d807a010f3357f133f4df499c50 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9487045323da0f0055c7eea3a2617e02 = $(`<div id="html_9487045323da0f0055c7eea3a2617e02" style="width: 100.0%; height: 100.0%;">Penn-Griffin Schools</div>`)[0];
+                popup_fae66d807a010f3357f133f4df499c50.setContent(html_9487045323da0f0055c7eea3a2617e02);
+            
+        
+
+        circle_marker_363581b8da780a186fa448b5844a4d47.bindPopup(popup_fae66d807a010f3357f133f4df499c50)
+        ;
+
+        
+    
+    
+            circle_marker_363581b8da780a186fa448b5844a4d47.bindTooltip(
+                `<div>
+                     Penn-Griffin Schools
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7028e01b3019d33a684bfc46e6ceb78e = L.circleMarker(
+                [36.0705472, -79.7978593],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_0f2bce45b5ef9aec762b13e02d878bc7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e989b004e0d6feb24d34c39cdade74ac = $(`<div id="html_e989b004e0d6feb24d34c39cdade74ac" style="width: 100.0%; height: 100.0%;">Philip J Weaver Ed Center</div>`)[0];
+                popup_0f2bce45b5ef9aec762b13e02d878bc7.setContent(html_e989b004e0d6feb24d34c39cdade74ac);
+            
+        
+
+        circle_marker_7028e01b3019d33a684bfc46e6ceb78e.bindPopup(popup_0f2bce45b5ef9aec762b13e02d878bc7)
+        ;
+
+        
+    
+    
+            circle_marker_7028e01b3019d33a684bfc46e6ceb78e.bindTooltip(
+                `<div>
+                     Philip J Weaver Ed Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f0994b2f4834e76756e1754d2ffc24a0 = L.circleMarker(
+                [35.9544702, -80.0158002],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_8ca7bfee3355c22f284e90af317ecd60 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0727fada194a6d9f206e3b7398547693 = $(`<div id="html_0727fada194a6d9f206e3b7398547693" style="width: 100.0%; height: 100.0%;">Pruette Scale Academy</div>`)[0];
+                popup_8ca7bfee3355c22f284e90af317ecd60.setContent(html_0727fada194a6d9f206e3b7398547693);
+            
+        
+
+        circle_marker_f0994b2f4834e76756e1754d2ffc24a0.bindPopup(popup_8ca7bfee3355c22f284e90af317ecd60)
+        ;
+
+        
+    
+    
+            circle_marker_f0994b2f4834e76756e1754d2ffc24a0.bindTooltip(
+                `<div>
+                     Pruette Scale Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1a7f0d0ab8f06d4b7412a7dce4a5733 = L.circleMarker(
+                [36.1336604, -79.7919908],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_fcf5d96f02654b8b81954d1aaad8dd45 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5dc247de5bd96154df3985a5fb9153e7 = $(`<div id="html_5dc247de5bd96154df3985a5fb9153e7" style="width: 100.0%; height: 100.0%;">Scale School</div>`)[0];
+                popup_fcf5d96f02654b8b81954d1aaad8dd45.setContent(html_5dc247de5bd96154df3985a5fb9153e7);
+            
+        
+
+        circle_marker_d1a7f0d0ab8f06d4b7412a7dce4a5733.bindPopup(popup_fcf5d96f02654b8b81954d1aaad8dd45)
+        ;
+
+        
+    
+    
+            circle_marker_d1a7f0d0ab8f06d4b7412a7dce4a5733.bindTooltip(
+                `<div>
+                     Scale School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a145d0d087c072472cf10fef02bd8994 = L.circleMarker(
+                [35.973508, -79.696322],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_949eb5cc1004ed5954c75bd47ab147b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8875922d047a721a3b6b79155e34aef2 = $(`<div id="html_8875922d047a721a3b6b79155e34aef2" style="width: 100.0%; height: 100.0%;">Southeast Guilford High</div>`)[0];
+                popup_949eb5cc1004ed5954c75bd47ab147b7.setContent(html_8875922d047a721a3b6b79155e34aef2);
+            
+        
+
+        circle_marker_a145d0d087c072472cf10fef02bd8994.bindPopup(popup_949eb5cc1004ed5954c75bd47ab147b7)
+        ;
+
+        
+    
+    
+            circle_marker_a145d0d087c072472cf10fef02bd8994.bindTooltip(
+                `<div>
+                     Southeast Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0988fd20dd6fb29c5da0df53adc56687 = L.circleMarker(
+                [35.9488366, -79.8555825],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_aaeacd97f54ec4a2ab6388f0ab5bdc06 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89c7c822abf1f218c55fb953c0a5e890 = $(`<div id="html_89c7c822abf1f218c55fb953c0a5e890" style="width: 100.0%; height: 100.0%;">Southern Guilford High</div>`)[0];
+                popup_aaeacd97f54ec4a2ab6388f0ab5bdc06.setContent(html_89c7c822abf1f218c55fb953c0a5e890);
+            
+        
+
+        circle_marker_0988fd20dd6fb29c5da0df53adc56687.bindPopup(popup_aaeacd97f54ec4a2ab6388f0ab5bdc06)
+        ;
+
+        
+    
+    
+            circle_marker_0988fd20dd6fb29c5da0df53adc56687.bindTooltip(
+                `<div>
+                     Southern Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7dbe9111ed7ecef79066d76c27d0f210 = L.circleMarker(
+                [36.0449982, -79.9889631],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_b5593a17ff3d1bfbaba0aed0259855af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb1f532929b2ddf54b181f30c134eb3e = $(`<div id="html_eb1f532929b2ddf54b181f30c134eb3e" style="width: 100.0%; height: 100.0%;">Southwest Guilford High</div>`)[0];
+                popup_b5593a17ff3d1bfbaba0aed0259855af.setContent(html_eb1f532929b2ddf54b181f30c134eb3e);
+            
+        
+
+        circle_marker_7dbe9111ed7ecef79066d76c27d0f210.bindPopup(popup_b5593a17ff3d1bfbaba0aed0259855af)
+        ;
+
+        
+    
+    
+            circle_marker_7dbe9111ed7ecef79066d76c27d0f210.bindTooltip(
+                `<div>
+                     Southwest Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e57a6c8e2677a09edc898d32c7cb9cbc = L.circleMarker(
+                [36.0786274, -79.772595],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_d84931d0f91ead8b549c01acd311aa71 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ca04858af5b16b45b3ab2e5614a3bfc = $(`<div id="html_7ca04858af5b16b45b3ab2e5614a3bfc" style="width: 100.0%; height: 100.0%;">Stem Early College @ Nc A&T Su</div>`)[0];
+                popup_d84931d0f91ead8b549c01acd311aa71.setContent(html_7ca04858af5b16b45b3ab2e5614a3bfc);
+            
+        
+
+        circle_marker_e57a6c8e2677a09edc898d32c7cb9cbc.bindPopup(popup_d84931d0f91ead8b549c01acd311aa71)
+        ;
+
+        
+    
+    
+            circle_marker_e57a6c8e2677a09edc898d32c7cb9cbc.bindTooltip(
+                `<div>
+                     Stem Early College @ Nc A&T Su
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe19fc404d66373fedc8cc79dfa1a96b = L.circleMarker(
+                [35.9862195, -79.9907435],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_5894760b548c23b6faca3eb6aed1834c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fbefed4045993474e26539ecbcf0c9bf = $(`<div id="html_fbefed4045993474e26539ecbcf0c9bf" style="width: 100.0%; height: 100.0%;">T Wingate Andrews High</div>`)[0];
+                popup_5894760b548c23b6faca3eb6aed1834c.setContent(html_fbefed4045993474e26539ecbcf0c9bf);
+            
+        
+
+        circle_marker_fe19fc404d66373fedc8cc79dfa1a96b.bindPopup(popup_5894760b548c23b6faca3eb6aed1834c)
+        ;
+
+        
+    
+    
+            circle_marker_fe19fc404d66373fedc8cc79dfa1a96b.bindTooltip(
+                `<div>
+                     T Wingate Andrews High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_210b3a3450f685abd3f8916265d5dd58 = L.circleMarker(
+                [36.069108, -79.8127491],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_1578c77d7165bf28e2d9c1c4b55ab265 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_019fb32f05a306b2d179f2cdd90672d9 = $(`<div id="html_019fb32f05a306b2d179f2cdd90672d9" style="width: 100.0%; height: 100.0%;">Uncg Early/Middle College</div>`)[0];
+                popup_1578c77d7165bf28e2d9c1c4b55ab265.setContent(html_019fb32f05a306b2d179f2cdd90672d9);
+            
+        
+
+        circle_marker_210b3a3450f685abd3f8916265d5dd58.bindPopup(popup_1578c77d7165bf28e2d9c1c4b55ab265)
+        ;
+
+        
+    
+    
+            circle_marker_210b3a3450f685abd3f8916265d5dd58.bindTooltip(
+                `<div>
+                     Uncg Early/Middle College
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_444a388035ec885318f11efd28e3f162 = L.circleMarker(
+                [36.081712, -79.9086438],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_32009a5370cfa1b6c23330aa2bea3c6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1bc9d5defa1ed3c4590576fbc9029eb2 = $(`<div id="html_1bc9d5defa1ed3c4590576fbc9029eb2" style="width: 100.0%; height: 100.0%;">Western Guilford High</div>`)[0];
+                popup_32009a5370cfa1b6c23330aa2bea3c6c.setContent(html_1bc9d5defa1ed3c4590576fbc9029eb2);
+            
+        
+
+        circle_marker_444a388035ec885318f11efd28e3f162.bindPopup(popup_32009a5370cfa1b6c23330aa2bea3c6c)
+        ;
+
+        
+    
+    
+            circle_marker_444a388035ec885318f11efd28e3f162.bindTooltip(
+                `<div>
+                     Western Guilford High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e65042f7e4111e17cfcee0e217d535c0 = L.circleMarker(
+                [35.8333361, -80.2485955],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_ec969f3cdec37edb34128a553017a8ae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21fce2569ed431a6c9868cb445e2634b = $(`<div id="html_21fce2569ed431a6c9868cb445e2634b" style="width: 100.0%; height: 100.0%;">Lexington Senior High School</div>`)[0];
+                popup_ec969f3cdec37edb34128a553017a8ae.setContent(html_21fce2569ed431a6c9868cb445e2634b);
+            
+        
+
+        circle_marker_e65042f7e4111e17cfcee0e217d535c0.bindPopup(popup_ec969f3cdec37edb34128a553017a8ae)
+        ;
+
+        
+    
+    
+            circle_marker_e65042f7e4111e17cfcee0e217d535c0.bindTooltip(
+                `<div>
+                     Lexington Senior High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a862cd3c23cbc9805039a7bef69c3d97 = L.circleMarker(
+                [35.8998687, -80.0751863],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_dfc108fe8dc3fd11c41a96f4a7167bd5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c8e24d2bc8844e466dd2bd6f64a4d86b = $(`<div id="html_c8e24d2bc8844e466dd2bd6f64a4d86b" style="width: 100.0%; height: 100.0%;">Thomasville High</div>`)[0];
+                popup_dfc108fe8dc3fd11c41a96f4a7167bd5.setContent(html_c8e24d2bc8844e466dd2bd6f64a4d86b);
+            
+        
+
+        circle_marker_a862cd3c23cbc9805039a7bef69c3d97.bindPopup(popup_dfc108fe8dc3fd11c41a96f4a7167bd5)
+        ;
+
+        
+    
+    
+            circle_marker_a862cd3c23cbc9805039a7bef69c3d97.bindTooltip(
+                `<div>
+                     Thomasville High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf27e4e262dc7ad0ca21c1999e2a164f = L.circleMarker(
+                [36.1105579, -80.195844],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_90991512befef5e9f93470d7d1db79bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66bb8aeae08ce45b82b66699f84a6f29 = $(`<div id="html_66bb8aeae08ce45b82b66699f84a6f29" style="width: 100.0%; height: 100.0%;">Atkins Academic & Tech High</div>`)[0];
+                popup_90991512befef5e9f93470d7d1db79bc.setContent(html_66bb8aeae08ce45b82b66699f84a6f29);
+            
+        
+
+        circle_marker_bf27e4e262dc7ad0ca21c1999e2a164f.bindPopup(popup_90991512befef5e9f93470d7d1db79bc)
+        ;
+
+        
+    
+    
+            circle_marker_bf27e4e262dc7ad0ca21c1999e2a164f.bindTooltip(
+                `<div>
+                     Atkins Academic & Tech High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3dce20d7bff9ae6d316c777736337032 = L.circleMarker(
+                [36.107587, -80.2339612],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_ec5d827737bc8818e8c5eec2744503c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_939ae3c165cc7466bb5d1268a7077d52 = $(`<div id="html_939ae3c165cc7466bb5d1268a7077d52" style="width: 100.0%; height: 100.0%;">Career Center</div>`)[0];
+                popup_ec5d827737bc8818e8c5eec2744503c9.setContent(html_939ae3c165cc7466bb5d1268a7077d52);
+            
+        
+
+        circle_marker_3dce20d7bff9ae6d316c777736337032.bindPopup(popup_ec5d827737bc8818e8c5eec2744503c9)
+        ;
+
+        
+    
+    
+            circle_marker_3dce20d7bff9ae6d316c777736337032.bindTooltip(
+                `<div>
+                     Career Center
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c6c2cf26e62ec05f13a7ea83356c661 = L.circleMarker(
+                [36.106692, -80.2353553],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_861239130339d4c719aabd15267002e3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc9bdc963c0c4cf67f72f88f0277519f = $(`<div id="html_bc9bdc963c0c4cf67f72f88f0277519f" style="width: 100.0%; height: 100.0%;">Carter High School</div>`)[0];
+                popup_861239130339d4c719aabd15267002e3.setContent(html_bc9bdc963c0c4cf67f72f88f0277519f);
+            
+        
+
+        circle_marker_8c6c2cf26e62ec05f13a7ea83356c661.bindPopup(popup_861239130339d4c719aabd15267002e3)
+        ;
+
+        
+    
+    
+            circle_marker_8c6c2cf26e62ec05f13a7ea83356c661.bindTooltip(
+                `<div>
+                     Carter High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ab244928290bac6667966c10e68e1bb = L.circleMarker(
+                [36.1343289, -80.2063355],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_92d058ec9351a1a89fbcc5425859babc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3cbfdfec3f5de0c27ae5cdd844b6a32 = $(`<div id="html_f3cbfdfec3f5de0c27ae5cdd844b6a32" style="width: 100.0%; height: 100.0%;">Carver High</div>`)[0];
+                popup_92d058ec9351a1a89fbcc5425859babc.setContent(html_f3cbfdfec3f5de0c27ae5cdd844b6a32);
+            
+        
+
+        circle_marker_9ab244928290bac6667966c10e68e1bb.bindPopup(popup_92d058ec9351a1a89fbcc5425859babc)
+        ;
+
+        
+    
+    
+            circle_marker_9ab244928290bac6667966c10e68e1bb.bindTooltip(
+                `<div>
+                     Carver High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a1bde9ac82b4f00c3326ed09c9be9fb = L.circleMarker(
+                [36.0688276, -80.2717481],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_e5b6973477755846fd7d863c2237aebe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_251759268ca06d37db1225a2c367af24 = $(`<div id="html_251759268ca06d37db1225a2c367af24" style="width: 100.0%; height: 100.0%;">Early College Of Forsyth Co</div>`)[0];
+                popup_e5b6973477755846fd7d863c2237aebe.setContent(html_251759268ca06d37db1225a2c367af24);
+            
+        
+
+        circle_marker_5a1bde9ac82b4f00c3326ed09c9be9fb.bindPopup(popup_e5b6973477755846fd7d863c2237aebe)
+        ;
+
+        
+    
+    
+            circle_marker_5a1bde9ac82b4f00c3326ed09c9be9fb.bindTooltip(
+                `<div>
+                     Early College Of Forsyth Co
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c92f8166da24e9e04c6a2e3135329701 = L.circleMarker(
+                [36.1090319, -80.2205048],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_ea11d7bf2074c189e17f72fa9865c09a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38549e34a7875b666ad7c5c7190fb0aa = $(`<div id="html_38549e34a7875b666ad7c5c7190fb0aa" style="width: 100.0%; height: 100.0%;">Homebound/ Hospital Education</div>`)[0];
+                popup_ea11d7bf2074c189e17f72fa9865c09a.setContent(html_38549e34a7875b666ad7c5c7190fb0aa);
+            
+        
+
+        circle_marker_c92f8166da24e9e04c6a2e3135329701.bindPopup(popup_ea11d7bf2074c189e17f72fa9865c09a)
+        ;
+
+        
+    
+    
+            circle_marker_c92f8166da24e9e04c6a2e3135329701.bindTooltip(
+                `<div>
+                     Homebound/ Hospital Education
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4cf772568626a5c33156fed4e3d2b2df = L.circleMarker(
+                [36.1069114, -80.2344491],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_5f3ba5d4007d6cd1e1bd554993867c54 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d58b44d744c2f5e04c13ac303428756 = $(`<div id="html_9d58b44d744c2f5e04c13ac303428756" style="width: 100.0%; height: 100.0%;">J F Kennedy High</div>`)[0];
+                popup_5f3ba5d4007d6cd1e1bd554993867c54.setContent(html_9d58b44d744c2f5e04c13ac303428756);
+            
+        
+
+        circle_marker_4cf772568626a5c33156fed4e3d2b2df.bindPopup(popup_5f3ba5d4007d6cd1e1bd554993867c54)
+        ;
+
+        
+    
+    
+            circle_marker_4cf772568626a5c33156fed4e3d2b2df.bindTooltip(
+                `<div>
+                     J F Kennedy High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b1b659cfcde5a79861c19a0bf6a3e16 = L.circleMarker(
+                [36.1085101, -80.2648316],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_843f5c330effd3d2c519be4e8ac693d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f33e1b9c03ebb8497f60f3e95089ac7e = $(`<div id="html_f33e1b9c03ebb8497f60f3e95089ac7e" style="width: 100.0%; height: 100.0%;">Kingswood School</div>`)[0];
+                popup_843f5c330effd3d2c519be4e8ac693d0.setContent(html_f33e1b9c03ebb8497f60f3e95089ac7e);
+            
+        
+
+        circle_marker_2b1b659cfcde5a79861c19a0bf6a3e16.bindPopup(popup_843f5c330effd3d2c519be4e8ac693d0)
+        ;
+
+        
+    
+    
+            circle_marker_2b1b659cfcde5a79861c19a0bf6a3e16.bindTooltip(
+                `<div>
+                     Kingswood School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5a2083b5dc1a7348579c2600513400cb = L.circleMarker(
+                [36.0624106, -80.2393212],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_79c0419b0cc98ac15c3838276d140b3e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7178022a9645bfc610db22e778642188 = $(`<div id="html_7178022a9645bfc610db22e778642188" style="width: 100.0%; height: 100.0%;">Main Street Academy</div>`)[0];
+                popup_79c0419b0cc98ac15c3838276d140b3e.setContent(html_7178022a9645bfc610db22e778642188);
+            
+        
+
+        circle_marker_5a2083b5dc1a7348579c2600513400cb.bindPopup(popup_79c0419b0cc98ac15c3838276d140b3e)
+        ;
+
+        
+    
+    
+            circle_marker_5a2083b5dc1a7348579c2600513400cb.bindTooltip(
+                `<div>
+                     Main Street Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fada5b0b3727d00076ca9ed066b28da0 = L.circleMarker(
+                [36.0688276, -80.2717481],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_8def827976df5dceca163b2f2ebe0bcd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_92a04bd81163ce86f2adc37ab5412e2d = $(`<div id="html_92a04bd81163ce86f2adc37ab5412e2d" style="width: 100.0%; height: 100.0%;">Middle College Of Forsyth Cnty</div>`)[0];
+                popup_8def827976df5dceca163b2f2ebe0bcd.setContent(html_92a04bd81163ce86f2adc37ab5412e2d);
+            
+        
+
+        circle_marker_fada5b0b3727d00076ca9ed066b28da0.bindPopup(popup_8def827976df5dceca163b2f2ebe0bcd)
+        ;
+
+        
+    
+    
+            circle_marker_fada5b0b3727d00076ca9ed066b28da0.bindTooltip(
+                `<div>
+                     Middle College Of Forsyth Cnty
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5af3d5d14fe76583bf6b22c68fa96475 = L.circleMarker(
+                [36.1265075, -80.314706],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_3eede63b600e35b92694a4de1aed7cb2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b3f865224bc9d78a4af15dd94928352 = $(`<div id="html_5b3f865224bc9d78a4af15dd94928352" style="width: 100.0%; height: 100.0%;">Mount Tabor High School</div>`)[0];
+                popup_3eede63b600e35b92694a4de1aed7cb2.setContent(html_5b3f865224bc9d78a4af15dd94928352);
+            
+        
+
+        circle_marker_5af3d5d14fe76583bf6b22c68fa96475.bindPopup(popup_3eede63b600e35b92694a4de1aed7cb2)
+        ;
+
+        
+    
+    
+            circle_marker_5af3d5d14fe76583bf6b22c68fa96475.bindTooltip(
+                `<div>
+                     Mount Tabor High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57c87fed0a2007dffca56a353f3ab609 = L.circleMarker(
+                [36.1738313, -80.2821537],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_5cd0acb130ad0d1c32e02ff2997faec0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_328dfeca5ec64945d2d68f83f426fbd4 = $(`<div id="html_328dfeca5ec64945d2d68f83f426fbd4" style="width: 100.0%; height: 100.0%;">North Forsyth High</div>`)[0];
+                popup_5cd0acb130ad0d1c32e02ff2997faec0.setContent(html_328dfeca5ec64945d2d68f83f426fbd4);
+            
+        
+
+        circle_marker_57c87fed0a2007dffca56a353f3ab609.bindPopup(popup_5cd0acb130ad0d1c32e02ff2997faec0)
+        ;
+
+        
+    
+    
+            circle_marker_57c87fed0a2007dffca56a353f3ab609.bindTooltip(
+                `<div>
+                     North Forsyth High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e4295bea9748eb1090a27754f693193 = L.circleMarker(
+                [36.056993, -80.2583876],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_015b9c403f8252dec99ec6d0873b8f27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cd010af87183836d86f8aee12fe7d36f = $(`<div id="html_cd010af87183836d86f8aee12fe7d36f" style="width: 100.0%; height: 100.0%;">Parkland High</div>`)[0];
+                popup_015b9c403f8252dec99ec6d0873b8f27.setContent(html_cd010af87183836d86f8aee12fe7d36f);
+            
+        
+
+        circle_marker_8e4295bea9748eb1090a27754f693193.bindPopup(popup_015b9c403f8252dec99ec6d0873b8f27)
+        ;
+
+        
+    
+    
+            circle_marker_8e4295bea9748eb1090a27754f693193.bindTooltip(
+                `<div>
+                     Parkland High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_757203f0e4870ec926719a88be9577cb = L.circleMarker(
+                [36.1011173, -80.2648419],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_12bd75cd311982b08270ce1e67998efd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b97e6c1b70c678b2bec58bb30f40f795 = $(`<div id="html_b97e6c1b70c678b2bec58bb30f40f795" style="width: 100.0%; height: 100.0%;">R J Reynolds High</div>`)[0];
+                popup_12bd75cd311982b08270ce1e67998efd.setContent(html_b97e6c1b70c678b2bec58bb30f40f795);
+            
+        
+
+        circle_marker_757203f0e4870ec926719a88be9577cb.bindPopup(popup_12bd75cd311982b08270ce1e67998efd)
+        ;
+
+        
+    
+    
+            circle_marker_757203f0e4870ec926719a88be9577cb.bindTooltip(
+                `<div>
+                     R J Reynolds High
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4560bfa5bdd2f110fd0016c07fee1e97 = L.circleMarker(
+                [36.1706421, -80.3655007],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_6868ae8ae63397b414741ab23e0606c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e79bb5ce8a1dcc18bad8695151bec03d = $(`<div id="html_e79bb5ce8a1dcc18bad8695151bec03d" style="width: 100.0%; height: 100.0%;">Ronald W Reagan High School</div>`)[0];
+                popup_6868ae8ae63397b414741ab23e0606c4.setContent(html_e79bb5ce8a1dcc18bad8695151bec03d);
+            
+        
+
+        circle_marker_4560bfa5bdd2f110fd0016c07fee1e97.bindPopup(popup_6868ae8ae63397b414741ab23e0606c4)
+        ;
+
+        
+    
+    
+            circle_marker_4560bfa5bdd2f110fd0016c07fee1e97.bindTooltip(
+                `<div>
+                     Ronald W Reagan High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_df54f4bf28703eccccd6ae8457cb0e73 = L.circleMarker(
+                [36.1101873, -80.2217617],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(map_0ebe8a96768a369fea4665d5f23f2c15);
+        
+    
+        var popup_9e275de6626b9212f2e682ff700cf85c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b1f98481236dc70bab5dfddcb3b9078 = $(`<div id="html_2b1f98481236dc70bab5dfddcb3b9078" style="width: 100.0%; height: 100.0%;">Winston-Salem Preparatory Acad</div>`)[0];
+                popup_9e275de6626b9212f2e682ff700cf85c.setContent(html_2b1f98481236dc70bab5dfddcb3b9078);
+            
+        
+
+        circle_marker_df54f4bf28703eccccd6ae8457cb0e73.bindPopup(popup_9e275de6626b9212f2e682ff700cf85c)
+        ;
+
+        
+    
+    
+            circle_marker_df54f4bf28703eccccd6ae8457cb0e73.bindTooltip(
+                `<div>
+                     Winston-Salem Preparatory Acad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
